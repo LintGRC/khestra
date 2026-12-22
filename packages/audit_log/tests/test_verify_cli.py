@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from verify_compliance import run_verification  # noqa: E402
+
+
+def _ts(days_ago: int = 0) -> str:
+    """Return an ISO 8601 UTC timestamp relative to now."""
+    return (datetime.now(timezone.utc) - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _make_evidence_db(path: str, items: list[tuple[str, str, str]]):
@@ -29,8 +35,8 @@ def _make_evidence_db(path: str, items: list[tuple[str, str, str]]):
 def test_clean_fleet_passes(tmp_path, monkeypatch):
     db_path = str(tmp_path / "evidence.db")
     _make_evidence_db(db_path, [
-        ("e1", "Policy", "2026-08-01T00:00:00Z", "approved"),
-        ("e2", "Screenshot", "2026-07-01T00:00:00Z", "approved"),
+        ("e1", "Policy", _ts(days_ago=10), "approved"),
+        ("e2", "Screenshot", _ts(days_ago=40), "approved"),
     ])
     monkeypatch.setenv("EVIDENCE_DB_PATH", db_path)
     monkeypatch.setenv("AUDIT_LOG_DB_PATH", str(tmp_path / "audit.db"))
@@ -42,7 +48,7 @@ def test_clean_fleet_passes(tmp_path, monkeypatch):
 def test_stale_evidence_fails(tmp_path, monkeypatch):
     db_path = str(tmp_path / "evidence.db")
     _make_evidence_db(db_path, [
-        ("e1", "OldPolicy", "2020-01-01T00:00:00Z", "approved"),
+        ("e1", "OldPolicy", _ts(days_ago=365), "approved"),
     ])
     monkeypatch.setenv("EVIDENCE_DB_PATH", db_path)
     monkeypatch.setenv("AUDIT_LOG_DB_PATH", str(tmp_path / "audit.db"))
@@ -54,7 +60,7 @@ def test_stale_evidence_fails(tmp_path, monkeypatch):
 def test_unreviewed_evidence_fails(tmp_path, monkeypatch):
     db_path = str(tmp_path / "evidence.db")
     _make_evidence_db(db_path, [
-        ("e1", "Pending", "2026-08-01T00:00:00Z", "pending"),
+        ("e1", "Pending", _ts(days_ago=10), "pending"),
     ])
     monkeypatch.setenv("EVIDENCE_DB_PATH", db_path)
     monkeypatch.setenv("AUDIT_LOG_DB_PATH", str(tmp_path / "audit.db"))

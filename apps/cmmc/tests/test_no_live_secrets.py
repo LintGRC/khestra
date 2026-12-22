@@ -46,7 +46,10 @@ def _candidate_files():
     for path in REPO.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in EXCLUDE_DIRS for part in path.parts):
+        # Compare against the repo-relative path: a checkout directory named
+        # "khestra" (the public repo, or a local clone) must not match the
+        # in-repo `khestra/` exclusion and silently disable this guard.
+        if any(part in EXCLUDE_DIRS for part in path.relative_to(REPO).parts):
             continue
         if path.suffix in EXCLUDE_SUFFIXES:
             continue

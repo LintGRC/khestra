@@ -4,6 +4,11 @@
 
 Built by [LintGRC](https://github.com/LintGRC). Apache-2.0.
 
+Khestra is a self-hosted compliance workspace for control mapping, evidence review, gap analysis, and audit-ready exports. Traditional GRC tools are expensive and rigid. This free, open-core workspace lets startups and MSPs manage risk registers, evidence hubs, gap analysis, and POA&M tracking without spreadsheet work.
+
+**Built with:** Python, TypeScript, Docker.  
+**Status:** Actively maintained. See [ARCHITECTURE.md](ARCHITECTURE.md) for technical details.
+
 Khestra is for defense subcontractors, compliance teams, auditors, and MSPs who need a real assessment workspace — not a marketing checklist. Run a CMMC Level 2 self-assessment, attach evidence, compute SPRS, and export an SSP / POA&M without paying for automation. The same workspace covers SOC 2, ISO 27001, and AI governance (NIST AI RMF, EU AI Act curated subset, ISO 42001), plus shared assets, vendors, policies, risks, and an evidence hub.
 
 Open-core model: **catalogs, assessment engines, shared GRC tools, and exports are free.** Automated evidence collectors and hosted operations are paid, and the collector code is not part of this repository.

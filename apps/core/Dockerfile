@@ -10,6 +10,12 @@ RUN sed -i \
     /tmp/core-requirements.txt
 COPY packages/ /packages/
 RUN pip install --no-cache-dir -r /tmp/core-requirements.txt
+
+# Optional extra requirements for private/hosted builds. Empty (no-op) in
+# public builds; hosted builds pass it via their compose override.
+ARG OVERLAY_REQUIREMENTS=""
+RUN if [ -n "$OVERLAY_REQUIREMENTS" ]; then pip install --no-cache-dir $OVERLAY_REQUIREMENTS; fi
+
 COPY apps/core/server/ /apps/core/server/
 
 # Non-root service user + gosu (privilege drop after volume ownership fix).

@@ -1,7 +1,7 @@
 [project]
 name = "security_headers"
 version = "0.1.0"
-description = "Security headers middleware for Khestra"
+description = "Runtime hardening for Khestra apps: security headers and auth rate limiting"
 requires-python = ">=3.9"
 dependencies = []
 
