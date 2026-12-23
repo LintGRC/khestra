@@ -46,3 +46,6 @@ issues without a demonstrated impact on Khestra (report those upstream).
   credentials out of the repository and rotate anything that was ever exposed.
 - **Backups.** Back up the `shared_auth` volume (see README) — it holds the
   auth database, evidence hub, and all framework data.
+- **Pillow.** Requirements pin `Pillow>=13.0.0`. CVE-2026-137940 is patched in
+  13.1.0, which is not published on PyPI yet; CI currently ignores that one
+  advisory until the patched release is available.
